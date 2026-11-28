@@ -5,6 +5,8 @@ import { useCallback, useSyncExternalStore, useState } from "react";
 import * as m from "motion/react-m";
 import { LazyMotion, MotionConfig, AnimatePresence } from "motion/react";
 import type { Transition } from "motion/react";
+import { MobileServices } from "./MobileServices";
+import mobileStyles from "./MobileServices.module.css";
 
 const loadMotionFeatures = () =>
   import("@/lib/motion-features").then((module) => module.default);
@@ -37,7 +39,7 @@ function useTouchDetection(): boolean {
 
 // ─── Data model ────────────────────────────────────────────────────────────────
 
-type ServiceId =
+export type ServiceId =
   | "mojaz"
   | "insurance"
   | "towing"
@@ -45,7 +47,7 @@ type ServiceId =
   | "workshops"
   | "scrapyards";
 
-interface ServiceItem {
+export interface ServiceItem {
   id: ServiceId;
   title: string;
   description: string;
@@ -99,14 +101,18 @@ const services: ServiceItem[] = [
   },
 ];
 
+const iconMap: Record<ServiceId, { src: string; w: number; h: number }> = {
+  mojaz: { src: "/icons/services/service-mojaz.svg", w: 42, h: 50 },
+  insurance: { src: "/icons/services/service-insurance.svg", w: 42, h: 50 },
+  towing: { src: "/icons/services/service-towing.svg", w: 78, h: 50 },
+  parts: { src: "/icons/services/service-parts-market.svg", w: 50, h: 58 },
+  workshops: { src: "/icons/services/service-workshops.svg", w: 50, h: 50 },
+  scrapyards: { src: "/icons/services/service-scrapyards.svg", w: 50, h: 48 },
+};
+
 // Desktop layout: top row = first 4 (portrait), bottom row = last 2 (landscape)
 const topRow: ServiceId[] = ["mojaz", "insurance", "towing", "parts"];
 const bottomRow: ServiceId[] = ["workshops", "scrapyards"];
-
-// Mobile layout: re-ordered into dedicated composition
-const mobileTopRow: ServiceId[] = ["towing", "parts"];
-const mobileSecondRow: ServiceId[] = ["mojaz", "insurance"];
-const mobileFullWidth: ServiceId[] = ["workshops", "scrapyards"];
 
 function getService(id: ServiceId): ServiceItem {
   return services.find((s) => s.id === id)!;
@@ -169,7 +175,7 @@ export function ServicesSection() {
         <section
           id="services"
           aria-labelledby="services-title"
-          className="relative isolate overflow-hidden bg-surface py-section"
+          className={`relative isolate overflow-hidden bg-surface py-section ${mobileStyles.section}`}
           style={{
             backgroundImage: "url('/icons/services/services-rings.svg')",
             backgroundRepeat: "no-repeat",
@@ -181,24 +187,24 @@ export function ServicesSection() {
       {/* Heading */}
       <div className="relative mx-auto max-w-site px-5 text-center flex flex-col items-center">
         {/* Title row */}
-        <div className="flex items-center justify-center gap-3">
+        <div className={`flex items-center justify-center gap-3 ${mobileStyles.headingRow}`}>
           <Image
             src="/icons/miqwad-mark.svg"
             alt="مقود"
             width={30}
             height={29}
-            className="h-[29px] w-[30px]"
+            className={`h-[29px] w-[30px] ${mobileStyles.headingIcon}`}
           />
           <h2
             id="services-title"
-            className="text-2xl font-semibold md:text-[26px] md:leading-[32px]"
+            className={`text-2xl font-semibold md:text-[26px] md:leading-[32px] ${mobileStyles.headingTitle}`}
           >
             <span className="text-[#043168]">خدمات</span>{" "}
             <span className="text-accent">مقود</span>
           </h2>
         </div>
         {/* Subtitle */}
-        <p className="mt-[12px] text-sm font-semibold text-[#0B2340] md:text-[20px] md:leading-[26px]">
+        <p className={`mt-[12px] text-sm font-semibold text-[#0B2340] md:text-[20px] md:leading-[26px] ${mobileStyles.headingSubtitle}`}>
           كل ما تحتاجه لسيارتك
         </p>
       </div>
@@ -251,54 +257,9 @@ export function ServicesSection() {
         </m.div>
       </div>
 
-      {/* ── Mobile card grid ── */}
-        <div className="relative mx-auto mt-8 max-w-[440px] px-5 md:hidden">
-        {/* Row 1: towing | parts (2-col) */}
-        <div className="grid grid-cols-2 gap-3">
-          {mobileTopRow.map((id) => (
-            <ServiceCard
-              key={id}
-              service={getService(id)}
-              variant="portrait"
-              isActive={activeId === id}
-              siblingActive={hasSiblingActive && activeId !== id}
-              onClick={() => handleInteraction(id)}
-              onKeyDown={(e) => handleKeyDown(e, id)}
-              mobile
-            />
-          ))}
-        </div>
-
-        {/* Row 2: mojaz | insurance (2-col) */}
-        <div className="mt-3 grid grid-cols-2 gap-3">
-          {mobileSecondRow.map((id) => (
-            <ServiceCard
-              key={id}
-              service={getService(id)}
-              variant="portrait"
-              isActive={activeId === id}
-              siblingActive={hasSiblingActive && activeId !== id}
-              onClick={() => handleInteraction(id)}
-              onKeyDown={(e) => handleKeyDown(e, id)}
-              mobile
-            />
-          ))}
-        </div>
-
-        {/* Rows 3-4: full-width landscape */}
-        {mobileFullWidth.map((id) => (
-          <div key={id} className="mt-3">
-            <ServiceCard
-              service={getService(id)}
-              variant="landscape"
-              isActive={activeId === id}
-              siblingActive={hasSiblingActive && activeId !== id}
-              onClick={() => handleInteraction(id)}
-              onKeyDown={(e) => handleKeyDown(e, id)}
-              mobile
-            />
-          </div>
-          ))}
+      {/* ── Mobile card grid: independent layout and selection ── */}
+        <div className="md:hidden">
+          <MobileServices services={services} icons={iconMap} />
         </div>
         </section>
       </MotionConfig>
@@ -503,15 +464,6 @@ function ServiceCard({
 // ─── Real Service Icons ────────────────────────────────────────────────────────
 
 function ServiceIcon({ id, isActive, siblingActive, mobile, variant }: { id: ServiceId, isActive: boolean, siblingActive: boolean, mobile?: boolean, variant: "portrait" | "landscape" }) {
-  const iconMap: Record<ServiceId, { src: string; w: number; h: number }> = {
-    mojaz: { src: "/icons/services/service-mojaz.svg", w: 42, h: 50 },
-    insurance: { src: "/icons/services/service-insurance.svg", w: 42, h: 50 },
-    towing: { src: "/icons/services/service-towing.svg", w: 78, h: 50 },
-    parts: { src: "/icons/services/service-parts-market.svg", w: 50, h: 58 },
-    workshops: { src: "/icons/services/service-workshops.svg", w: 50, h: 50 },
-    scrapyards: { src: "/icons/services/service-scrapyards.svg", w: 50, h: 48 },
-  };
-
   const icon = iconMap[id];
 
   let scaleFactor = 1;
