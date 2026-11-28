@@ -1,0 +1,291 @@
+/* Shared section markup is affected only below the existing Tailwind md.
+   Nothing in this module changes the desktop branch or its motion settings. */
+@media (width < 48rem) {
+  .section {
+    padding-block: 54px 40px;
+  }
+
+  .headingRow {
+    gap: 10px;
+    min-block-size: 31px;
+  }
+
+  .headingIcon {
+    inline-size: 25px;
+    block-size: 25px;
+    flex-shrink: 0;
+  }
+
+  .headingTitle {
+    font-size: 1.5rem;
+    line-height: 1.9375rem;
+  }
+
+  .headingSubtitle {
+    margin-block-start: 12px;
+    font-size: 1.25rem;
+    line-height: 1.625rem;
+  }
+
+  .root {
+    /* At 440px the content width is 375px; scale down, not up. */
+    inline-size: min(375px, 85.2272727%);
+    margin-inline: auto;
+    margin-block-start: 50px;
+    container-type: inline-size;
+    direction: rtl;
+  }
+
+  .portraits,
+  .directories {
+    display: grid;
+    min-inline-size: 0;
+    grid-auto-flow: row;
+    gap: 12px 13.5px;
+  }
+
+  .portraits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portraits[data-expanded="true"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 9px;
+  }
+
+  .directories {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block-start: 20px;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    min-block-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-surface);
+    font: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .card:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    z-index: 2;
+  }
+
+  .surface {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    inline-size: 100%;
+    min-inline-size: 0;
+    background: var(--color-ink);
+    /* Motion also receives this value inline for projection correction. */
+    border-radius: 16px;
+  }
+
+  .card[data-kind="portrait"][data-mode="compact"] .surface {
+    min-block-size: 54.4cqw; /* 204px at 375px */
+  }
+
+  .card[data-kind="portrait"][data-mode="expanded"] {
+    grid-column: 1 / -1;
+  }
+
+  .card[data-kind="portrait"][data-mode="expanded"] .surface {
+    min-block-size: 48cqw; /* estimated active reference: 180px */
+  }
+
+  .card[data-mode="iconOnly"] .surface {
+    min-block-size: 60.8cqw; /* estimated three-card row: 228px */
+  }
+
+  .card[data-kind="directory"][data-mode="compact"] .surface {
+    min-block-size: 26.4cqw; /* 99px at 375px */
+  }
+
+  .card[data-kind="directory"][data-mode="expanded"] .surface {
+    min-block-size: 48.8cqw; /* estimated: 183px */
+  }
+
+  .card[data-mode="compressed"] .surface {
+    min-block-size: 15px;
+    border-radius: 8px;
+  }
+
+  /* A 15px visual strip is too small as a control. Reserve a genuine 44px
+     button without moving the active card: use the surrounding section gap
+     and 9px of the 12px inter-card gap. No overlapping hit targets. */
+  .directories > .card[data-mode="compressed"]:first-child {
+    margin-block: -20px -9px;
+    padding-block: 20px 9px;
+  }
+
+  .directories > .card[data-mode="compressed"]:last-child {
+    margin-block: -9px -20px;
+    padding-block: 9px 20px;
+  }
+
+  .image,
+  .overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .image { z-index: 0; }
+
+  .overlay {
+    z-index: 1;
+    background: linear-gradient(to bottom, rgb(1 20 46 / 28%), rgb(1 20 46 / 62%));
+  }
+
+  .overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgb(0 0 0 / 5%), rgb(0 0 0 / 45%));
+    opacity: 0;
+    transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card[data-mode="expanded"] .overlay::after { opacity: 1; }
+
+  /* Text participates in normal flow. Minimum heights are reference geometry,
+     not clipping limits; long Arabic copy and larger text may grow the row. */
+  .content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-inline-size: 0;
+    padding: 12px;
+    pointer-events: none;
+  }
+
+  .primary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-inline-size: 0;
+  }
+
+  .icon {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    max-inline-size: 100%;
+  }
+
+  .iconImage {
+    display: block;
+    inline-size: auto;
+    max-inline-size: 100%;
+    max-block-size: 58px;
+    block-size: auto;
+    object-fit: contain;
+  }
+
+  .title {
+    display: block;
+    min-inline-size: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .card[data-kind="portrait"][data-mode="compact"] .content {
+    padding-block-start: 20px;
+  }
+
+  .card[data-mode="iconOnly"] .content {
+    padding-inline: 5px;
+  }
+
+  .card[data-kind="directory"][data-mode="compact"] .content {
+    padding-inline: 20px 30px;
+  }
+
+  .card[data-kind="directory"] .primary,
+  .card[data-mode="expanded"] .primary {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .card[data-kind="directory"] .title,
+  .card[data-mode="expanded"] .title {
+    text-align: start;
+  }
+
+  .card[data-mode="expanded"] .content {
+    justify-content: flex-end;
+    gap: 5px;
+    padding: 16px 20px;
+  }
+
+  .card[data-mode="expanded"] .content[data-stacked="true"] .primary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+
+  .card[data-mode="expanded"] .iconImage {
+    max-block-size: 32px;
+    max-inline-size: 48px;
+  }
+
+  .description {
+    display: block;
+    min-inline-size: 0;
+    color: rgb(255 255 255 / 95%);
+    font-family: var(--font-supporting);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  /* Incoming text is laid out in the final flow immediately, but stays hidden
+     through early projection. Outgoing descriptions are removed on selection
+     change so no stale text competes for the shrinking card's space. */
+  .card[data-mode="expanded"] .title {
+    animation: mobileTextIn 120ms 240ms both ease-out;
+  }
+
+  .card[data-mode="expanded"] .description {
+    animation: mobileTextIn 160ms 240ms both ease-out;
+  }
+
+  @keyframes mobileTextIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .overlay::after { transition: none; }
+    .card[data-mode="expanded"] .title,
+    .card[data-mode="expanded"] .description { animation: none; }
+  }
+}
