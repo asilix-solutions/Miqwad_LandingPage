@@ -6,6 +6,7 @@ import * as m from "motion/react-m";
 import { LazyMotion, MotionConfig, AnimatePresence } from "motion/react";
 import type { Transition } from "motion/react";
 import { MobileServices } from "./MobileServices";
+import { SectionHeading } from "./SectionHeading";
 import mobileStyles from "./MobileServices.module.css";
 
 const loadMotionFeatures = () =>
@@ -175,38 +176,11 @@ export function ServicesSection() {
         <section
           id="services"
           aria-labelledby="services-title"
-          className={`relative isolate overflow-hidden bg-surface py-section ${mobileStyles.section}`}
-          style={{
-            backgroundImage: "url('/icons/services/services-rings.svg')",
-            backgroundRepeat: "no-repeat",
-            backgroundPosition: "center",
-            backgroundSize: "104% auto",
-          }}
+          className={`relative isolate overflow-hidden bg-surface bg-[url(/icons/services/services-rings.svg)] bg-[length:745px_745px] bg-[position:center_26px] bg-no-repeat py-section md:bg-[length:1300px_1300px] md:bg-[position:center_-311px] ${mobileStyles.section}`}
         >
 
-      {/* Heading */}
-      <div className="relative mx-auto max-w-site px-5 text-center flex flex-col items-center">
-        {/* Title row */}
-        <div className={`flex items-center justify-center gap-3 ${mobileStyles.headingRow}`}>
-          <Image
-            src="/icons/miqwad-mark.svg"
-            alt="مقود"
-            width={30}
-            height={29}
-            className={`h-[29px] w-[30px] ${mobileStyles.headingIcon}`}
-          />
-          <h2
-            id="services-title"
-            className={`text-2xl font-semibold md:text-[26px] md:leading-[32px] ${mobileStyles.headingTitle}`}
-          >
-            <span className="text-[#043168]">خدمات</span>{" "}
-            <span className="text-accent">مقود</span>
-          </h2>
-        </div>
-        {/* Subtitle */}
-        <p className={`mt-[12px] text-sm font-semibold text-[#0B2340] md:text-[20px] md:leading-[26px] ${mobileStyles.headingSubtitle}`}>
-          كل ما تحتاجه لسيارتك
-        </p>
+      <div className="relative mx-auto max-w-site px-5">
+        <SectionHeading id="services-title" title="خدمات" subtitle="كل ما تحتاجه لسيارتك" />
       </div>
 
       {/* ── Desktop card grid ── */}
