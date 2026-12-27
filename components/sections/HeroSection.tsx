@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { HeroPhones } from "./HeroPhones";
+import styles from "./HeroSection.module.css";
 
 const badges = [
   { name: "Google Play", src: "/store-badges/google-play.svg", url: siteConfig.googlePlayUrl },
@@ -14,8 +15,6 @@ export function HeroSection() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <Image src="/images/hero/car-interior.png" alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className="object-cover object-center opacity-20" />
         <div className="absolute inset-0 bg-black/20" />
-        <div className="hero-fade absolute inset-x-0 bottom-0 h-[clamp(18rem,79.1vw,21.75rem)] md:hidden" />
-        <div className="absolute inset-x-0 bottom-0 h-[54%] bg-[radial-gradient(ellipse_85%_89%_at_50%_65%,rgb(255_255_255_/_0.15),transparent_68%)] md:h-[42%] md:bg-[radial-gradient(ellipse_28%_100%_at_50%_100%,rgb(255_255_255_/_0.12),transparent_80%)]" />
       </div>
       <div className="relative px-5 pt-[213px] md:z-20 md:pt-[194px]">
         <h1 id="hero-title" className="pb-[12.5px] text-[32px] leading-[46.5px] font-bold">{siteConfig.title}</h1>
@@ -28,14 +27,13 @@ export function HeroSection() {
           })}
         </div>
       </div>
-      {/* Mobile reserves complete devices; desktop reserves the reference bottom region.
-          Only the outer Hero boundary crops the desktop artwork. */}
-      <div aria-hidden="true" className="relative mx-auto mt-[93px] aspect-[440/454] w-full max-w-[440px] md:mt-[45px] md:aspect-[426/281] md:max-w-[426px] md:z-0">
+      {/* Mobile reserves complete devices; desktop reserves the reference bottom region
+          and only the outer Hero boundary crops the artwork. */}
+      <div aria-hidden="true" className="relative mx-auto mt-[93px] aspect-[440/454] w-full max-w-[440px] md:mt-[45px] md:aspect-[426/281] md:max-w-[426px]">
+        <div className={styles.backLight} />
         <HeroPhones />
       </div>
-      {/* Rectangle 1169: reverse the gradient instead of flipping its geometry.
-          Foreground on desktop only; content remains above this decorative layer. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[78.6%] bg-[linear-gradient(to_top,#011C3E_-0.84%,rgba(0,26,59,0)_22.53%)] md:z-10 md:block" />
+      <div aria-hidden="true" className={styles.frontShade} />
     </section>
   );
 }

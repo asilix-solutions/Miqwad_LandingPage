@@ -1,3 +1,19 @@
+# Designer review fixes — 2026-12-27
+
+Base: `main` at `aa2cda3`. Reference: Figma file `eyujjfp0qhVLn4ZOPeaa4x`, desktop frame `1:3125`, mobile frame `1:3910`.
+
+- Header: clear at the top, then glass (8px blur, 40% Hero-deep tint) over the whole page once scrolled. The solid bar after the Hero was removed at the user's request.
+- Hero: phones restored to the Figma geometry (no extra scale or offset), light added behind them and the shade moved in front of them. Figma contains no motion data for the phones; the 12px / 5s float in `HeroPhones.tsx` is an implementation choice.
+- `SectionHeading` is the single heading for Services and How It Works: 30px title, 22px subtitle, 25px mark.
+- Services rings use fixed Figma sizes (1300px desktop, 745px mobile) and are centered around the heading.
+- How It Works: one list for all widths, 284px step spacing, equal 228px connectors on desktop and 59px × 2px on mobile, 16px step titles, magnifier without its background circle.
+- Final CTA: 271px minimum height on mobile, 16px button label, 12px button radius on mobile.
+- Known differences left as they were because the review did not mention them: accent `#f45e2b` (Figma `#f4492b`), desktop Hero photo at 20% opacity plus overlay (Figma 10%), mobile final CTA/Footer colors.
+
+Validated in Chromium at 375, 440, 768, 1024, 1280, 1440 and 1920px: no horizontal overflow, console errors or failed requests. Typecheck, lint and production build pass.
+
+---
+
 # Mobile app association files — 2026-10-01
 
 - Base: `origin/main` at `0c7f14141b50f6efd7f73af30a6b5ddcca7cd96e`.

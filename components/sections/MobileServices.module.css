@@ -5,28 +5,6 @@
     padding-block: 54px 40px;
   }
 
-  .headingRow {
-    gap: 10px;
-    min-block-size: 31px;
-  }
-
-  .headingIcon {
-    inline-size: 25px;
-    block-size: 25px;
-    flex-shrink: 0;
-  }
-
-  .headingTitle {
-    font-size: 1.5rem;
-    line-height: 1.9375rem;
-  }
-
-  .headingSubtitle {
-    margin-block-start: 12px;
-    font-size: 1.25rem;
-    line-height: 1.625rem;
-  }
-
   .root {
     /* At 440px the content width is 375px; scale down, not up. */
     inline-size: min(375px, 85.2272727%);

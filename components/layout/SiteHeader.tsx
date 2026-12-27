@@ -4,20 +4,25 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { MobileNavigation } from "./MobileNavigation";
 
+type HeaderSurface = "top" | "glass";
+
+// Clear at the top of the page, then the same tinted glass over every section.
+const glassEdge = "border-border text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18),inset_0_-1px_0_rgb(255_255_255/0.08)]";
+const surfaceClasses: Record<HeaderSurface, string> = {
+  top: `${glassEdge} bg-transparent`,
+  glass: `${glassEdge} bg-hero-deep/40 backdrop-blur-[8px]`,
+};
+
 export function SiteHeader({ variant = "overlay" }: { variant?: "overlay" | "solid" }) {
   const solid = variant === "solid";
   const homeHrefPrefix = solid ? "/" : "";
-  const [scrolled, setScrolled] = useState(false);
+  const [surface, setSurface] = useState<HeaderSurface>("top");
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    let previous: boolean | undefined;
-    const update = () => {
-      const next = window.scrollY > 8;
-      if (next !== previous) { previous = next; setScrolled(next); }
-    };
+    const update = () => setSurface(window.scrollY > 8 ? "glass" : "top");
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
@@ -62,7 +67,7 @@ export function SiteHeader({ variant = "overlay" }: { variant?: "overlay" | "sol
   }, [open]);
 
   return (
-    <header ref={headerRef} onBlur={(event) => { if (open && !event.currentTarget.contains(event.relatedTarget)) setOpen(false); }} data-scrolled={scrolled} data-menu-open={open} className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,backdrop-filter,border-color] duration-200 motion-reduce:transition-none ${open ? "max-h-dvh overflow-y-auto border-transparent bg-surface text-brand" : solid ? "border-border bg-surface text-brand" : scrolled ? "border-[#A6AABF]/30 bg-white/[0.03] text-white backdrop-blur-[8px]" : "border-transparent bg-transparent text-white"}`}>
+    <header ref={headerRef} onBlur={(event) => { if (open && !event.currentTarget.contains(event.relatedTarget)) setOpen(false); }} data-surface={surface} data-menu-open={open} className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,backdrop-filter,border-color] duration-200 motion-reduce:transition-none ${open ? "max-h-dvh overflow-y-auto border-transparent bg-surface text-brand" : solid ? "border-border bg-surface text-brand" : surfaceClasses[surface]}`}>
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:right-2 focus:z-10 focus:rounded-control focus:bg-white focus:p-3 focus:text-brand">تخطي إلى المحتوى</a>
       <div className="mx-auto flex h-[67px] max-w-site items-center justify-between px-8 md:h-[101px] md:px-0 min-[768px]:max-[1137px]:mx-8">
         <a href={`${homeHrefPrefix}#hero`} aria-label="مقود — الرئيسية" onClick={() => setOpen(false)}>
