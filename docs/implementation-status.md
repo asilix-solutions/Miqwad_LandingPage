@@ -2,7 +2,7 @@
 
 Base: `main` at `aa2cda3`. Reference: Figma file `eyujjfp0qhVLn4ZOPeaa4x`, desktop frame `1:3125`, mobile frame `1:3910`.
 
-- Header: clear at the top, then glass (8px blur, 40% Hero-deep tint) over the whole page once scrolled. The solid bar after the Hero was removed at the user's request.
+- Header: clear at the top, glass (8px blur, 40% Hero-deep tint) over the Hero, then a floating glass capsule as the Hero ends. `SiteHeader.module.css` interpolates everything from two registered properties, `--glass` and `--pill`. The capsule dims and saturates its backdrop and adds only a 26% to 32% blue tint, so white items stay readable while the page shows through. The capsule lands on a damped spring with a slight bounce and expands back without one. An accent line marks the section being read. The capsule is a user-requested trial and is not in Figma.
 - Hero: phones restored to the Figma geometry (no extra scale or offset), light added behind them and the shade moved in front of them. Figma contains no motion data for the phones; the 12px / 5s float in `HeroPhones.tsx` is an implementation choice.
 - `SectionHeading` is the single heading for Services and How It Works: 30px title, 22px subtitle, 25px mark.
 - Services rings use fixed Figma sizes (1300px desktop, 745px mobile) and are centered around the heading.
