@@ -6,7 +6,7 @@ Base: `main` at `aa2cda3`. Reference: Figma file `eyujjfp0qhVLn4ZOPeaa4x`, deskt
 - Hero: phones restored to the Figma geometry (no extra scale or offset), light added behind them and the shade moved in front of them. Figma contains no motion data for the phones; the 12px / 5s float in `HeroPhones.tsx` is an implementation choice.
 - `SectionHeading` is the single heading for Services and How It Works: 30px title, 22px subtitle, 25px mark.
 - Services rings use fixed Figma sizes (1300px desktop, 745px mobile) and are centered around the heading.
-- How It Works: one list for all widths, 284px step spacing, equal 228px connectors on desktop and 59px × 2px on mobile, 16px step titles, magnifier without its background circle.
+- How It Works: one list for all widths. On desktop the steps span the Services grid; icon spacing keeps the Figma ratio to that grid (284 of 753). From 1024px, icons are 64px, step titles 20px and descriptions 16px, because the site grid (1034px) is wider than the Figma one (753px). Below that, the Figma sizes are used as they are. Connectors are equal, and the magnifier has no background circle.
 - Final CTA: 271px minimum height on mobile, 16px button label, 12px button radius on mobile.
 - Known differences left as they were because the review did not mention them: accent `#f45e2b` (Figma `#f4492b`), desktop Hero photo at 20% opacity plus overlay (Figma 10%), mobile final CTA/Footer colors.
 
