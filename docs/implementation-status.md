@@ -1,3 +1,14 @@
+# Services on desktop: the Figma hover animation — 2026-12-28
+
+- Reference: component set `2:5206` in file `eyujjfp0qhVLn4ZOPeaa4x` (seven variants). From 768px, `DesktopServices` reproduces its geometry, scaled from the 753px Figma grid to the site grid, and its Smart animate transition with the "Gentle" spring (1022ms).
+- Following Figma, the resting order starts with the parts market at the right edge, and the directory row rests at 101 of 753 instead of 240px.
+- An open directory card grows into reserved space below the grid, so the page does not move.
+- Differences from Figma: a shade behind the open description for contrast, a larger line height, and the site's existing description texts.
+- The mobile motion engine moved to `serviceCardMotion.ts` and drives both layouts; the mobile layout and timing are unchanged.
+- Service data moved to `components/sections/services.ts`, and `ServicesSection` is now a Server Component.
+
+---
+
 # Designer review fixes — 2026-12-27
 
 Base: `main` at `aa2cda3`. Reference: Figma file `eyujjfp0qhVLn4ZOPeaa4x`, desktop frame `1:3125`, mobile frame `1:3910`.

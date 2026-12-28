@@ -1,0 +1,210 @@
+/* Measured from the Figma component "Frame 6023", which is 753px wide.
+   --u is one Figma pixel at the current width of the grid. */
+.container {
+  container-type: inline-size;
+}
+
+.rows {
+  --u: calc(100cqi / 753);
+  display: flex;
+  flex-direction: column;
+  gap: calc(20 * var(--u));
+  /* An open directory card grows downward. The rows keep their resting height
+     and it grows into this space, so the page below never moves. */
+  block-size: calc(392 * var(--u));
+  margin-block-end: 5rem;
+}
+
+.row {
+  display: grid;
+  align-items: start;
+  gap: calc(20 * var(--u));
+}
+
+.card {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+  color: var(--color-surface);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: top left;
+}
+
+.card[data-kind="portrait"] { block-size: calc(271 * var(--u)); }
+.card[data-kind="directory"] { block-size: calc(101 * var(--u)); }
+.card[data-kind="directory"][data-mode="expanded"] { block-size: calc(194 * var(--u)); }
+
+.card:focus-visible {
+  outline-offset: 3px;
+  z-index: 5;
+}
+
+.surface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: block;
+  block-size: 100%;
+  background: var(--color-ink);
+  border-radius: var(--radius-card);
+  transform-origin: top left;
+}
+
+.image,
+.overlay,
+.overlay::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.image { transform-origin: center; }
+
+/* The Figma tint: 48% over a resting card, 25% over the open one. */
+.overlay { z-index: 1; }
+
+.overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(4 49 104 / 35%), rgb(15 18 34 / 48%));
+  transition: opacity 500ms ease-out;
+}
+
+/* Not in Figma: keeps the description readable over the bright photos. */
+.overlay::after {
+  content: "";
+  background: linear-gradient(to top, rgb(1 20 46 / 72%), rgb(1 20 46 / 62%) 22%, rgb(1 20 46 / 35%) 35%, transparent 55%);
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+}
+
+.card[data-mode="expanded"] .overlay::before { opacity: 0.52; }
+.card[data-mode="expanded"] .overlay::after { opacity: 1; }
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.icon {
+  display: flex;
+  flex: none;
+}
+
+.iconImage {
+  --icon-scale: 1;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: calc(var(--icon-height) * var(--icon-scale) * var(--u));
+}
+
+.title {
+  font-size: max(1rem, calc(16 * var(--u)));
+  font-weight: 700;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+
+.description {
+  display: none;
+  font-family: var(--font-supporting);
+  font-size: max(0.875rem, calc(13 * var(--u)));
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: justify;
+}
+
+/* ── Resting ── */
+
+.card[data-kind="portrait"] .content {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(14 * var(--u));
+  padding-block-end: calc(59 * var(--u));
+}
+
+.card[data-kind="directory"] .content {
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: calc(20 * var(--u));
+}
+
+/* ── Beside an open card: icon only ── */
+
+.card[data-mode="collapsed"] .content {
+  justify-content: center;
+  padding: 0;
+}
+
+.card[data-kind="portrait"][data-mode="collapsed"] .content { padding-block-start: calc(33 * var(--u)); }
+.card[data-mode="collapsed"] .title { display: none; }
+.card[data-mode="collapsed"] .iconImage { --icon-scale: 0.64; }
+.card[data-kind="directory"][data-mode="collapsed"] .iconImage { --icon-scale: 0.7; }
+
+/* ── Open ── */
+
+.card[data-mode="expanded"] .title {
+  font-size: calc(22 * var(--u));
+  line-height: 1.2;
+}
+
+.card[data-mode="expanded"] .description { display: block; }
+
+.card[data-kind="portrait"][data-mode="expanded"] .content {
+  align-items: flex-start;
+  gap: calc(9 * var(--u));
+  padding: 0 calc(20 * var(--u)) calc(24 * var(--u));
+}
+
+.card[data-kind="portrait"][data-mode="expanded"] .iconImage { --icon-scale: 0.64; }
+
+.card[data-kind="directory"][data-mode="expanded"] .content {
+  display: grid;
+  grid-template: "title icon" auto "description description" auto / 1fr auto;
+  align-content: end;
+  align-items: end;
+  justify-items: start;
+  row-gap: calc(9 * var(--u));
+  padding-block-end: calc(30 * var(--u));
+}
+
+/* Its text takes a larger share of a lower card. */
+.card[data-kind="directory"] .overlay::after {
+  background: linear-gradient(to top, rgb(1 20 46 / 72%), rgb(1 20 46 / 62%) 34%, rgb(1 20 46 / 35%) 52%, transparent 75%);
+}
+
+.card[data-kind="directory"][data-mode="expanded"] .icon { grid-area: icon; }
+.card[data-kind="directory"][data-mode="expanded"] .title { grid-area: title; }
+.card[data-kind="directory"][data-mode="expanded"] .description { grid-area: description; }
+.card[data-kind="directory"][data-mode="expanded"] .iconImage { --icon-scale: 0.8; }
+
+.icon,
+.title,
+.description {
+  transform-origin: top left;
+}
+
+.ghosts {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ghosts > [data-motion-ghost] {
+  display: block;
+  max-inline-size: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay::before,
+  .overlay::after { transition: none; }
+}
